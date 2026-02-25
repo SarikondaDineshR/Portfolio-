@@ -1,0 +1,54 @@
+<section class="section" id="skills">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-label">What I Work With</p>
+      <h2 class="section-title">Tech <span class="gradient-text">Stack</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="tabs reveal">
+      @for (cat of categories; track cat.id) {
+        <button
+          class="tab"
+          [class.active]="activeTab === cat.id"
+          (click)="setTab(cat.id)">
+          <span class="tab-icon">{{ cat.icon }}</span>
+          <span class="tab-label">{{ cat.label }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="skills-grid reveal">
+      @for (skill of activeCategory.skills; track skill.name) {
+        <div class="skill-card glass glass-hover">
+          <div class="skill-top">
+            <span class="skill-icon">{{ skill.icon }}</span>
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" [style.width.%]="skill.level"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- All tech tags -->
+    <div class="tech-cloud reveal">
+      <p class="cloud-label">Also proficient in:</p>
+      <div class="cloud-tags">
+        @for (tag of ['LINQ', 'ADO.NET', 'xUnit', 'NUnit', 'Cypress', 'Jest',
+                      'OAuth 2.0', 'JWT', 'OpenID Connect', 'Power BI',
+                      'New Relic', 'Serilog', 'Log4Net', 'Postman',
+                      'SonarQube', 'JIRA', 'Confluence', 'Git',
+                      'PowerShell', 'Node.js', 'Python']; track tag) {
+          <span class="cloud-tag">{{ tag }}</span>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>

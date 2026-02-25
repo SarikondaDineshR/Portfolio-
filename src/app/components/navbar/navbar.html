@@ -1,0 +1,43 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <!-- Logo -->
+    <a class="nav-logo" (click)="scrollTo('#hero')" role="button" tabindex="0">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">DS</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links">
+      @for (link of navLinks; track link.href) {
+        <li>
+          <a (click)="scrollTo(link.href)" class="nav-link" role="button" tabindex="0">
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- CTA -->
+    <a href="mailto:Dinesh.work009@gmail.com" class="nav-cta btn-primary">
+      <span>Hire Me</span>
+    </a>
+
+    <!-- Hamburger -->
+    <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu glass" [class.open]="menuOpen">
+    @for (link of navLinks; track link.href) {
+      <a (click)="scrollTo(link.href)" class="mobile-link" role="button" tabindex="0">
+        {{ link.label }}
+      </a>
+    }
+    <a href="mailto:Dinesh.work009@gmail.com" class="btn-primary" style="margin-top: 1rem; justify-content: center;">
+      <span>Hire Me</span>
+    </a>
+  </div>
+</nav>

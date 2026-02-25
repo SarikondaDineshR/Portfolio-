@@ -1,0 +1,47 @@
+<section class="section" id="certifications">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-label">Credentials</p>
+      <h2 class="section-title">Cloud <span class="gradient-text">Certifications</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="certs-grid">
+      @for (cert of certs; track cert.title) {
+        <div class="cert-card glass glass-hover reveal">
+          <!-- Glow accent -->
+          <div class="cert-glow" [style.background]="cert.badgeColor + '20'"></div>
+
+          <!-- Header -->
+          <div class="cert-header">
+            <div class="cert-logo" [style.background]="cert.logoColor + '15'" [style.border-color]="cert.logoColor + '40'">
+              <span [style.color]="cert.logoColor">{{ cert.logo }}</span>
+            </div>
+            <div class="cert-badge" [style.background]="cert.badgeColor + '20'" [style.border-color]="cert.badgeColor + '50'" [style.color]="cert.badgeColor">
+              {{ cert.badge }}
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="cert-vendor" [style.color]="cert.logoColor">{{ cert.vendor }}</div>
+          <h3 class="cert-title">{{ cert.title }}</h3>
+          <p class="cert-desc">{{ cert.description }}</p>
+
+          <!-- Skills -->
+          <div class="cert-skills">
+            @for (skill of cert.skills; track skill) {
+              <span class="cert-skill" [style.border-color]="cert.badgeColor + '40'" [style.color]="cert.badgeColor">
+                {{ skill }}
+              </span>
+            }
+          </div>
+
+          <!-- Bottom border accent -->
+          <div class="cert-accent" [style.background]="'linear-gradient(90deg, ' + cert.badgeColor + ', transparent)'"></div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

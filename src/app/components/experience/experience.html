@@ -1,0 +1,82 @@
+<section class="section" id="experience">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-label">Career Journey</p>
+      <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="timeline">
+      @for (job of jobs; track job.company; let i = $index) {
+        <div class="timeline-item reveal" [class.expanded]="expandedIndex === i">
+
+          <!-- Connector line -->
+          <div class="timeline-line" [style.background]="job.color"></div>
+
+          <!-- Node dot -->
+          <div class="timeline-dot" [style.background]="job.color" [style.box-shadow]="'0 0 12px ' + job.color">
+            <div class="dot-inner"></div>
+          </div>
+
+          <!-- Card -->
+          <div class="timeline-card glass" (click)="toggle(i)">
+            <div class="card-header">
+              <!-- Logo -->
+              <div class="company-logo" [style.background]="job.color + '22'" [style.border-color]="job.color + '44'">
+                <span [style.color]="job.color">{{ job.logo }}</span>
+              </div>
+
+              <!-- Info -->
+              <div class="card-info">
+                <div class="card-top">
+                  <h3 class="company-name">{{ job.company }}</h3>
+                  <span class="job-type" [style.color]="job.color">{{ job.type }}</span>
+                </div>
+                <div class="job-role">{{ job.role }}</div>
+                <div class="job-meta">
+                  <span class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    {{ job.period }}
+                  </span>
+                  <span class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{ job.location }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Toggle arrow -->
+              <div class="card-toggle" [class.rotated]="expandedIndex === i">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+              </div>
+            </div>
+
+            <!-- Expanded content -->
+            @if (expandedIndex === i) {
+              <div class="card-body">
+                <ul class="highlights">
+                  @for (h of job.highlights; track h) {
+                    <li>
+                      <span class="highlight-bullet" [style.background]="job.color"></span>
+                      {{ h }}
+                    </li>
+                  }
+                </ul>
+
+                <div class="tech-tags">
+                  @for (t of job.tech; track t) {
+                    <span class="tech-tag" [style.border-color]="job.color + '44'" [style.color]="job.color">
+                      {{ t }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

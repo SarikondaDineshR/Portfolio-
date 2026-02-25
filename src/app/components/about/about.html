@@ -1,0 +1,90 @@
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-label">Get To Know Me</p>
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <!-- Left: Bio -->
+      <div class="about-bio reveal">
+        <div class="glass about-card">
+          <div class="about-avatar">
+            <div class="avatar-initials">DS</div>
+            <div class="avatar-ring"></div>
+            <div class="avatar-status">
+              <span class="status-dot"></span>
+              Open to Opportunities
+            </div>
+          </div>
+
+          <div class="about-text">
+            <p>
+              Seasoned Full-Stack <strong>.NET Developer</strong> with <strong>12+ years</strong> of progressive
+              experience designing, developing and deploying <strong>enterprise-grade applications</strong>
+              across Finance, Healthcare and Public-Sector domains.
+            </p>
+            <p>
+              Currently at <strong>Betterment</strong>, leading digital banking platform modernization
+              with microservices, CQRS and event-driven architecture on Azure. I bridge the gap between
+              clean backend APIs and polished frontend experiences.
+            </p>
+            <p>
+              Passionate about <strong>Clean Architecture</strong>, SOLID principles, and cloud-native
+              patterns that scale to millions of users while maintaining sub-second response times.
+            </p>
+          </div>
+
+          <div class="about-domains">
+            <span class="domains-label">Domain Expertise:</span>
+            <div class="domains-list">
+              @for (d of domains; track d) {
+                <span class="domain-tag">{{ d }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="about-links">
+            <a href="mailto:Dinesh.work009@gmail.com" class="about-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Dinesh.work009&#64;gmail.com
+            </a>
+            <a href="tel:6154137172" class="about-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              615-413-7172
+            </a>
+            <a href="https://linkedin.com/in/dineshsarikonda" target="_blank" class="about-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              linkedin.com/in/dineshsarikonda
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Highlights grid -->
+      <div class="about-highlights">
+        @for (h of highlights; track h.label) {
+          <div class="highlight-card glass glass-hover reveal">
+            <div class="highlight-icon">{{ h.icon }}</div>
+            <div class="highlight-value gradient-text">{{ h.value }}</div>
+            <div class="highlight-label">{{ h.label }}</div>
+            <div class="highlight-sub">{{ h.sub }}</div>
+          </div>
+        }
+
+        <!-- Education card -->
+        <div class="edu-card glass glass-hover reveal" style="grid-column: 1 / -1;">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-info">
+            <div class="edu-degree">Bachelor of Science</div>
+            <div class="edu-field">Computer Science & Engineering</div>
+            <div class="edu-year">May 2010</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
